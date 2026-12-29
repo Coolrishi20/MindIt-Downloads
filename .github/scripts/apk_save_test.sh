@@ -42,8 +42,17 @@ tap_text(){   # tap the on-screen element whose text contains $1 (the page in th
   return 1
 }
 home_gone(){   # true once the app's home screen ("Run the whole quiz on this tablet") has left the screen
-  adb shell uiautomator dump /sdcard/mindit-ui.xml >/dev/null 2>&1; adb shell cat /sdcard/mindit-ui.xml > /tmp/mindit-ui.xml 2>/dev/null
-  [ -s /tmp/mindit-ui.xml ] && cp /tmp/mindit-ui.xml "$OUT.gone.xml" 2>/dev/null; ! grep -q "Run the whole quiz on this tablet" /tmp/mindit-ui.xml; }
+  # build 202: a slow emulator puts "Process system isn't responding" over the app. The home screen's text is then missing
+  # although the tap never reached it (that was the "no page report" of builds 201 and 202): answer Wait and look again.
+  for k in 1 2 3 4 5 6; do
+    rm -f /tmp/mindit-ui.xml; adb shell rm -f /sdcard/mindit-ui.xml >/dev/null 2>&1
+    adb shell uiautomator dump /sdcard/mindit-ui.xml >/dev/null 2>&1; adb shell cat /sdcard/mindit-ui.xml > /tmp/mindit-ui.xml 2>/dev/null
+    [ -s /tmp/mindit-ui.xml ] || { sleep 2; continue; }
+    if grep -q "responding" /tmp/mindit-ui.xml; then W=$(python3 /tmp/mindit-find.py "Wait"); [ -n "$W" ] && { echo "answered Wait on Android's own not-responding message"; adb shell input tap $W; }; sleep 4; continue; fi
+    grep -qE "Run the whole quiz on this (tablet|phone)" /tmp/mindit-ui.xml && return 1
+    return 0
+  done
+  return 1; }
 open_quiz(){   # open the app and tap Start New Game; check the quiz page really replaced the home screen (up to 3 taps)
   adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 8
   for t in 1 2 3; do tap_text "Start New Game" || return 1; sleep 6; home_gone && { OPENED="the quiz page opened (tap $t)"; return 0; }; done
@@ -65,10 +74,6 @@ if ! open_quiz; then shot; echo "skip: ${OPENED:-could not find Start New Game o
 for i in $(seq 1 30); do [ -n "$(log saved)$(log failed)" ] && break; sleep 2; done   # up to 60 s, as after reopening (build 143: the release run gave up at 40 s; the try-out of the same APK reported after about 20 s)
 PAGE=$(log page); SAVED=$(log saved); FAILED=$(log failed); C1=$(crash)
 if [ -z "$PAGE" ]; then
-  adb shell uiautomator dump /sdcard/stuck.xml >/dev/null 2>&1; adb shell cat /sdcard/stuck.xml > "$OUT.stuck.xml" 2>/dev/null
-  adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus|mFocusedApp" > "$OUT.focus.txt"
-  tap_text "Start New Game" && RETAP=yes || RETAP=no; for i in $(seq 1 30); do [ -n "$(log page)" ] && break; sleep 2; done
-  echo "TRYOUT stuck: tapped again=$RETAP, then page report: $(log page)"
   shot; [ -n "$C1" ] && { echo "fail: the quiz page crashed the app — $C1" > "$OUT"; cat "$OUT"; exit 0; }
   echo "skip: $OPENED but didn't report in 60 s (an APK from before build 141, or a very slow emulator)" > "$OUT"; cat "$OUT"; exit 0; fi
 if [ -z "$SAVED" ]; then shot; echo "fail: the quiz page opened ($PAGE) but the complete copy wasn't saved in the tablet's files — ${FAILED:-no save reported in 60 s}${C1:+; crash: $C1}" > "$OUT"; cat "$OUT"; exit 0; fi
