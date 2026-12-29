@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        n: [1, 2, 3]
+        n: [1, 2, 3, 4, 5, 6]
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -79,6 +79,7 @@ jobs:
           cd "$RUNNER_TEMP/results" || exit 0
           for f in *logcat.txt *log.txt; do [ -f "$f" ] || continue; echo "=== LOG $f ($(wc -l < "$f") lines)"
             grep -E "chromium|Console|MINDIT|com\.mindit|ANR|not responding|lowmemorykiller|WebView|Zygote|Davey|Skipped" "$f" | cut -c1-330 | tail -160; done
+          cat *.focus.txt 2>/dev/null
           for f in *.xml; do [ -f "$f" ] || continue; echo "=== SCREEN $f"; grep -oE '(text|content-desc)="[^"]+"' "$f" | head -40; done
 
       - name: Keep the screenshots
