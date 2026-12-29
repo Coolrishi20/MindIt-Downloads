@@ -34,13 +34,13 @@ concurrency:
 jobs:
   publish:
     if: ${{ github.event_name == 'workflow_dispatch' || !github.event.deleted }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04   # build 188: named, so a GitHub image change can't move the emulator checks unseen (26.04 ran builds 186–187)
     timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
       REQ_BUILD: ${{ inputs.build }}     # empty when a push started the run
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           ref: main
           fetch-depth: 0
@@ -83,7 +83,7 @@ jobs:
         if: steps.apk.outputs.new == '1'
         continue-on-error: true        # the next step decides
         timeout-minutes: 25
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@v2.38.0
         with:
           api-level: 35
           target: google_apis
@@ -104,6 +104,26 @@ jobs:
       - name: The tablet app must keep a saved game (nothing is published if it doesn't)
         if: steps.apk.outputs.new == '1'
         run: bash .github/scripts/apk_save_result.sh "$RUNNER_TEMP/save.txt" "Build $BUILD's tablet app" block "$RUNNER_TEMP/staging/staging/RELEASE_NOTES.md"
+
+      # Since build 182: the emulator's screens, screen-reader dumps and the app's log go up with the run (Actions → this run
+      # → Artifacts → tablet-save-check, kept 3 days) — only when they are needed: a tablet check failed, or the app had to be
+      # reopened a second time before its saved game was found. A release where everything passed first time uploads nothing.
+      - name: Were the tablet checks' screens needed?
+        id: diag
+        if: always() && steps.apk.outputs.new == '1'
+        run: |
+          if ls "$RUNNER_TEMP"/save*reopen1* >/dev/null 2>&1; then echo "retry=1" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Keep the tablet checks' screens and logs
+        if: always() && steps.apk.outputs.new == '1' && (failure() || steps.diag.outputs.retry == '1')
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: tablet-save-check
+          path: |
+            ${{ runner.temp }}/launch.*
+            ${{ runner.temp }}/save*
+          if-no-files-found: ignore
+          retention-days: 3
 
       - name: Publish the earlier builds (first run only)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.include_history }}

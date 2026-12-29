@@ -114,6 +114,68 @@ Build 132 keeps one more small file on the laptop, `handback-state.json` (and `h
 - **Going back to build 131 on the tablet:** an older APK needs an uninstall first (lower versionCode), which deletes the tablet's data — make a backup file on the tablet first (Chapter 22). Build 131 on the tablet still has the two problems fixed in 132 (it can't host again after a quiz moved to the laptop; a switched-off trusted remote cuts off others).
 - **Mixed builds:** the laptop and the tablet must be on the same build to move a quiz between them (132 refuses 131 politely). Everything else — remotes, phones, TVs — works across 131 and 132.
 
+## Build 148 — Blind It!, Rewind It!, Mastermind It!, The Rascala!
+
+- **Going back to 147:** the old names come back (Daily Double, Final Round); a game saved mid-way with Rewind It! opens its Rewind It! squares as normal Daily Doubles (147 doesn't know the wheel); The Rascala! badges and reveal go, but games recorded in 148 keep the achievement and the wrong-answer counts in their records (147 simply doesn't show them). Saved games and backups are the same kind.
+- **Galaxy Tab:** going back to 147 needs an uninstall (lower versionCode). Make a backup file first. Never 129–134.
+
+## Build 147 — premium themes
+
+- **Going back to 146:** the theme moments and the new palettes go (Comic Book pink and blue again); everything else is the same. Saved games and backups are the same kind.
+- **Galaxy Tab:** going back to 146 needs an uninstall (lower versionCode). Make a backup file first. Never 129–134.
+
+## Build 146 — premium look, 🎨 Theme menu, 🎲 names, phones and Wi-Fi screens follow Motion
+
+- **Going back to 145:** the look, the menu, the dice, the phone card and banner and the Wi-Fi screens' motion go; phones stop following Motion; the theme picker and the 7-second back-to-board return; the Drive backup works the 145 way (a backup waiting in the settings storage of 145 is simply made again). Nothing saved changes (team names chosen with 🎲 stay — they are ordinary names). Part 3 goes too: the tablet's 🎨, No One Answered returns to 7 s, TVs no longer lighten themselves, Restore from Drive and the Champions card go (the version-2 Google script keeps taking 145's backups).
+- **Laptop and tablet must match:** a 145 laptop or tablet simply doesn't send motion, score or place; phones then show what they showed in 145.
+- **Galaxy Tab:** going back to 145 needs an uninstall (lower versionCode). Make a backup file first. Never 129–134.
+
+## Build 145 — smoother moments
+
+- **Going back to 144:** the motion goes and the Motion setting is ignored; the timer ring's “Time's up” spills out of the ring again. Nothing saved changes.
+- **Galaxy Tab:** going back to 144 needs an uninstall (lower versionCode). Make a backup file first. Never 129–134.
+
+## Build 144 — move a whole category to another round
+
+- **Going back to 143:** the ↔ Move button goes; categories already moved stay where they are (nothing new is saved). Nothing saved changes.
+- **Galaxy Tab:** going back to 143 needs an uninstall (lower versionCode). Make a backup file first. Never 129–134.
+
+## Build 143 — the tablet offers its own update
+
+- **Going back to 142:** the Update Available card and banner go away; the tablet is updated with the code in Connect Device again. Nothing saved changes.
+- **Galaxy Tab:** going back to 142 needs an uninstall (lower versionCode). Make a backup file first. Never 129–134.
+
+## Build 142 — the Galaxy Tab app from the laptop, no PIN for a paired tablet, a Safety Backup after every game
+
+- **Going back to 141:** the Update the Tablet App line and button go away, and the tablet's Main Menu asks for the PIN again after a laptop restart. Safety Backups made after a game stay in the list (141 restores them like any other). Nothing else to convert.
+- **Galaxy Tab:** going back to 141 needs an uninstall (lower versionCode). Make a backup file first. Never 129–134.
+
+## Build 141 — Pre-show checklist, ⚑ Fix Later, early-reveal question, Night Recap, storage line
+
+- **Going back to 140:** the checklist, the Fix Later button and tab, the Reveal question and the Night Recap go away. Saved data needs no converting. Flags stay in the players file (`fixLater`), unused. A complete copy made by 141 opens in 140 (its Question Database pictures come back from the database, as quick saves have since build 111). A game saved on the Night Recap shows an empty TV in 140 — go to the Winner screen in 141 first.
+- **Galaxy Tab:** going back to 140 needs an uninstall (lower versionCode). Make a backup file first. Never 129–134.
+
+## Build 140 — Undo pop-up, Go to the Final, One More Question, sudden-death tiebreaker, portrait Final reveal
+
+- **Going back to 139:** the four buttons go away; ties are decided by most correct answers only. Saved data needs no converting. 139 ignores the complete copy (the `game-complete-*.json` files in the data folder, the tablet's files and the browser database `mindit-game` stay, unused; nothing else changes), so a quiz with many pictures is again saved without them — make a backup file. A game saved during a tiebreaker shows an empty screen in 139 — finish the tiebreaker (or cancel it) in 140 first. Games recorded with a tiebreaker keep their positions.
+- **Galaxy Tab:** going back to 139 needs an uninstall (lower versionCode). Make a backup file first. Never 129–134.
+
+## Build 139 — white Now Playing light, 45-second Final, many-team layouts, Wi-Fi reliability
+
+- **Going back to 138:** the gold Now Playing glow, the 60-second default and the layout problems with 7–8 teams come back, and one bad message from a device on the Wi-Fi can stop the laptop app again. Saved data needs no converting; a game saved in 139 keeps its 45-second Final in 138.
+- **Galaxy Tab:** going back to 138 needs an uninstall (lower versionCode). Make a backup file first. Never 129–134.
+
+## Build 138 — code check: fixes and optimisations
+
+- **Going back to 137:** the six buttons stop working again in the Windows and Mac app, and corrections made with ✎ Edit Answer can be replaced by the phone's answer. Nothing in the saved data needs converting: a correction is saved in the game (`finalAnswersEdited`), and 137 ignores it.
+- **Galaxy Tab:** going back to 137 needs an uninstall (lower versionCode). Make a backup file first. Never 129–134.
+
+## Build 137 — Online Mode for Teams calls, part 2
+
+- **Going back to 136:** Online Mode works as in 136 (no answer boxes, no Copy picture, the Speed Bonus window stays at whatever it was set to — 15 if 137 set it; change it in Settings).
+- **Answers typed from the chat** stay in the game records made in 137 (Historic Games). A game saved in 137 and resumed in 136 doesn't show them at the reveal.
+- **Galaxy Tab:** going back to 136 needs an uninstall (lower versionCode) — make a backup file first. Never 129–134.
+
 ## Build 136 — Online Mode, lighter backups, Make Photos Smaller
 
 - **Online Mode:** going back to 135 shows Family Night again; the switches you had stay as they were (135 ignores the Online Mode setting).

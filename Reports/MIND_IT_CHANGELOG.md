@@ -2,7 +2,96 @@
 
 **Version 1.69 is frozen**; each Windows/Android build gets a build number (the Android versionCode). This file starts with the release notes for the builds since the last full release check, then the complete development history.
 
-## Release notes — builds 116 → 136 (12–18 October 2026)
+## Release notes — builds 116 → 150 (12–23 October 2026)
+
+### Build 150 — the game sounds like the trailer; the guides and the Mac app; the full test programme (23 October)
+- **Sounds from the trailer's cue sheet:** each moment uses the trailer's sound at the trailer's balance — the ding and a score pop for a right answer, the buzz on a phone's BUZZ IN, a whoosh between screens, the standings tally, the winner's impact and cheer, a sparkle on a theme change.
+- **The five guides** are up to date (Blind It!, Rewind It!, Mastermind It!, The Rascala!, the tagline, App Update, the sounds); the **Mac app** (Apple Silicon) is back in the release.
+- Tested in full: 162 suites (3,792 checks), the Audience View audit, a slow TV, all six stress phases and the 60-minute soak.
+
+### Build 149 — The Rascala!'s cowboy cat, the tagline, the tablet updates itself, the Mind It! sound pack (23 October)
+- **The Rascala!** is the owner's cowboy cat everywhere; the tie-break always decides (also when every team is level on score).
+- **"Enna Rascala....Mind It!"** under the big logo, as The Rascala!'s line and on the tablet home screen.
+- **The Galaxy Tab app updates itself** from the download page (Settings → App Update; a daily check when online).
+- **The Mind It! sound pack** from the trailer's sound library plus new sounds in the same style; a theme's own sounds stay.
+- Fixes: Rewind It! WRONG button amount, Undo leaves the night's statistics, Special Question after End Game, no second winner fanfare, Champions Card holds the reveal, stuck wheel screen, tablet buttons during the spin, Drive restore time limit; wager screens clear of the theme scenery; faster Title Case; smoother scenery.
+
+### Build 148 — Blind It!, Rewind It!, Mastermind It!, The Rascala! (23 October)
+- **Blind It!** is the new name of the Daily Double (black sunglasses); same rules. Betting everything is now **Never Mind It!**.
+- **Rewind It!** (Setup → 4 · Rounds & Questions → Special Question): the Quizmaster spins a cowboy-hat wheel, 1×–5× the question's value; a wrong answer loses at most 3×; no chips in that game.
+- **Mastermind It!** is the new name of the Final Round (the brain).
+- **The Rascala!** for last place (lowest score, then most wrong answers, then fewest right answers; everyone level → everyone): Naughty Pussy's reveal after the winner, an achievement, and older games worked out too.
+
+### Build 147 — every theme a premium TV game show (23 October)
+- **All 12 themes** have their own moments for the title, round intros, questions, correct and wrong answers, a team taking the lead, the Daily Double, back to the board, the Final, the final answer, the standings and the winner — quick for the frequent ones, cinematic for the big ones.
+- **Default Mind It!:** a navy studio with gold light, an LED wall, a layered question card and refined panels.
+- **Comic Book redesigned:** ink black, crimson, hero gold, paper cream and steel blue; POW!, MISS!, KA-POW and hero rays. No pink.
+- **Deeper colours** for Christmas, Eid, Diwali, Summer, Bollywood, Sports, Gaming (cyan and violet) and Movies.
+- Motion Subtle keeps a gentle glow, Off and Reduce Motion none; a slow Wi-Fi TV skips them. No new sounds.
+
+### Build 146 — a premium look, 🎨 Theme in the top bar, 🎲 team names (22 October)
+- **Premium look on every theme:** glossy tiles, rimmed headers, glowing question and answer, picture frames, a Daily Double spotlight — in each theme's own colours (Comic Book, Gaming and Wizard keep their own style). The same depth on the laptop, tablet and phones.
+- **Easier to read on the TV:** the picture fits its frame, bigger team names, turn line ("Next to Pick:") and answer; "Category" on the Final wager.
+- **🎨 Theme ▾** in the Quizmaster's top bar: one pick changes the look mid-game. **🎲 Fun Names** in Setup.
+- **Phones:** one team card, "Your Turn to Pick!" in words, score and place under the buzzer, a tidier wager pad; they follow the Quizmaster's Motion setting.
+- **Wi-Fi Audience Screens** now play the effects too. New motion: the answer reveal, the turn banner, the picture rise.
+- **A new theme picker** with larger previews; **back to the board after 3 seconds** (on by default); **Google Drive backups** made more lightly, skipped when nothing changed, retried patiently and never mid-question.
+- **🎨 Theme on the tablet remote**; **No One Answered after 3 seconds**; **a slow Wi-Fi TV lightens itself** and the laptop says which; **☁️ Restore from Drive** (needs the version-2 Google script); a **🏆 Champions card** on the TV and **💾 Save Champions Picture**.
+
+### Build 145 — smoother moments (21 October)
+- **On the TV:** the question grows out of its square; the board fades back; screens fade; a team moving up glows gold; TIME’S UP stamps; a wrong answer shakes; a correct one sparkles; the Now Playing light glides; pictures push in; No One Answered greys out; standings come last → first; the Night Recap rows arrive in turn; a spotlight sweeps for the winner; Intermission flips its digits.
+- **On phones:** screens slide, ✓ LOCKED IN, a your-turn glow and YOU’RE FIRST!. **Tablet and laptop:** fades, button presses, flashes, sliding cards, pop-ups. **Motion: Full / Subtle / Off** in Setup (Full by default).
+
+### Build 144 — move a whole category to another round (21 October)
+- **↔ Move** in Review & Edit Clues: a category swaps places with the one you pick (another round, or the same round to change its column). Questions keep their answers, notes and pictures; values and Daily Double squares stay on the board. **↩ Undo Move** straight after.
+
+### Build 143 — the tablet offers its own update (21 October)
+- **📲 Update Available on the Galaxy Tab:** when it finds or connects to a laptop that carries a newer tablet app, it says so — **Update** opens the laptop's download page in Chrome; **Later** hides it until the app is opened again.
+
+### Build 142 — the tablet app from the laptop, no PIN for your own tablet, a backup after every game (20 October)
+- **📲 Update the Galaxy Tab app from the laptop:** Connect Device → Update the Tablet App shows a code; the tablet downloads the app from the laptop over your Wi-Fi — no internet.
+- **No PIN for your own tablet:** a tablet the laptop already knows connects without the PIN, also after the laptop app restarted.
+- **🛟 A Safety Backup after every game,** by itself, in Backups & Restore.
+
+### Build 141 — a pre-show checklist, ⚑ Fix Later, a safer Reveal and the Night Recap (20 October)
+- **✅ Pre-show checklist** on Setup: TV, team phones, tablet, sound, questions, today's backup and storage — ticked by itself, with a button for each thing still to do.
+- **⚑ Fix Later:** flag a question during the game (button, F key or a remote); fix it afterwards from the new tab in the Question Database.
+- **Reveal asks first** when no team has answered yet (taking turns, or a Daily Double), so a mis-tap can't spoil the question.
+- **📊 Night Recap:** one slide on the TV after the game — the champion, the standings, the night's numbers and highlights.
+- **Backups & Restore** says where your game is kept and whether the browser may clear it; the page asks the browser to keep it.
+- Behind the scenes: Question Database pictures kept once in the complete copy, a release check that saves and reopens a game in the tablet app, a soak that plays a tiebreaker, and two unused functions removed.
+
+### Build 140 — four new buttons for the end of a round and the end of the game (19 October)
+- **↩ Undo pop-up** after every score (8 seconds, one tap, no question asked).
+- **⏱ One More Question:** the next question is the last of the round; the TV says so; then the round summary.
+- **⭐ Go to the Final:** end the round, skip the rounds still to come, round summary, then the Final.
+- **⚡ Sudden-death tiebreaker** when teams are level on points for first place (your choice; one Question Database question, out loud).
+- **Final reveal on a portrait TV with 6–8 teams:** rows of four cards with the standings straight under them.
+- **Code audit (same build):** pictures, videos, music and team photos are now kept in a complete copy of the saved game and come back after a crash (a red card warns if there's no room for it); the app can be rebuilt exactly from GitHub; team codes, PIN and keys come from the secure random generator (same formats); a code map and checker guard against conflicting changes.
+
+### Build 139 — a white "now playing" light, a 45-second Final, many-team layouts and steadier Wi-Fi (19 October)
+- **Now Playing is a white spotlight**, so it can't be mistaken for 🔥 On Fire; a team that is both shows both rings.
+- **The Final Round timer is 45 seconds** by default (was 60).
+- **Layouts with 7–8 teams and many players fixed:** the Final reveal, the Returning Champion card, the glow with the scoreboard down the side, "Buzzed In!", the recap and standings pictures, the tablet's Final marking and the laptop's team statuses.
+- **One bad message from a device on the Wi-Fi no longer stops the Windows and Mac app.**
+- **Steadier on weak Wi-Fi:** slow TVs get the newest picture, a stuck device can't hold up the others, big files can't run the Galaxy Tab out of memory, team codes have a guessing limit, and old screens are forgotten.
+
+### Build 138 — code check: fixes and a lighter glow (18 October)
+- **Six buttons work in the Windows and Mac app:** + New Category, Move To Category, Rename, Delete Category, ⇄ (move to another round) and ✎ Edit Answer open the app's own box.
+- **✎ Edit Answer stays** when team phones are connected.
+- **Accents and emoji survive large saves** in the Windows and Mac app.
+- **📶 Devices shows the tablet as connected.**
+- **Galaxy Tab hosting: Wi-Fi TVs stay connected** (they were dropped every 15 seconds).
+- **Safer with bad data, and a PIN guessing limit**, in the tablet and laptop apps.
+- **Lighter:** the "now playing" glow uses far less computer power; phones, TVs and tablets download the page compressed.
+
+### Build 137 — Online Mode for Teams calls, part 2 (18 October)
+- **Picking Online Mode switches on Teams Presentation Mode** (the Audience View and its Presentation Check).
+- **Final Round answers by private chat:** the TV asks for them, you type each team's answer into Mark Each Team, and the reveal shows it.
+- **Wagers from the chat:** All in · Half · 0, none of the phone-only boxes, the cursor in the first amount box (fixes the webpage version of build 136).
+- **How to Play on the TV explains a call** (fixes build 136's Final Round card, which still said "answers on their phone").
+- **📋 Copy picture for the chat** at the end; **Speed Bonus window 15 seconds** in Online Mode.
+- **Releases:** the tablet app is opened on an Android emulator before a release is published.
 
 ### Build 136 — Online Mode, lighter backups, Make Photos Smaller, where your data is (18 October)
 - **🌐 Online Mode replaces Family Night**, for quizzes on a Teams call: Speed Bonus on, no Phoenix Chip, 2 rounds + Final, and wagers sent to the Quizmaster in a private chat message instead of a QR code on the TV.
